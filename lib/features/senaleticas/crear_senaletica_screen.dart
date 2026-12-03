@@ -1,0 +1,101 @@
+import 'package:flutter/material.dart';
+import '../../data/firebase_service.dart';
+
+class CrearSenaleticaScreen extends StatefulWidget {
+  const CrearSenaleticaScreen({super.key});
+
+  @override
+  State<CrearSenaleticaScreen> createState() => _CrearSenaleticaScreenState();
+}
+
+class _CrearSenaleticaScreenState extends State<CrearSenaleticaScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _qrCtrl = TextEditingController();
+  final _nombreCtrl = TextEditingController();
+  final _descCtrl = TextEditingController();
+  final _ubicCtrl = TextEditingController();
+  final _service = FirebaseService();
+  String _estado = 'Bueno';
+  bool _isSaving = false;
+
+  Future<void> _guardar() async {
+    if (!_formKey.currentState!.validate()) return;
+    setState(() => _isSaving = true);
+    try {
+      await _service.crearSenaletica(
+        codigoQR: _qrCtrl.text,
+        nombre: _nombreCtrl.text,
+        descripcion: _descCtrl.text,
+        ubicacionTexto: _ubicCtrl.text,
+        estadoInicial: _estado,
+      );
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Señalética registrada.'), backgroundColor: Colors.green),
+      );
+      Navigator.pop(context);
+    } catch (e) {
+      if (!mounted) return;
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text('Error: $e'), backgroundColor: Colors.red),
+      );
+    } finally {
+      if (mounted) setState(() => _isSaving = false);
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      appBar: AppBar(title: const Text('Nueva Señalética')),
+      body: SingleChildScrollView(
+        padding: const EdgeInsets.all(16),
+        child: Form(
+          key: _formKey,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              TextFormField(
+                controller: _qrCtrl,
+                decoration: const InputDecoration(labelText: 'Código / ID QR (ej: SIG-0001) *'),
+                validator: (v) => (v == null || v.trim().isEmpty) ? 'Obligatorio' : null,
+              ),
+              const SizedBox(height: 14),
+              TextFormField(
+                controller: _nombreCtrl,
+                decoration: const InputDecoration(labelText: 'Nombre o tipo (ej: Disco Pare) *'),
+                validator: (v) => (v == null || v.trim().isEmpty) ? 'Obligatorio' : null,
+              ),
+              const SizedBox(height: 14),
+              TextFormField(
+                controller: _ubicCtrl,
+                decoration: const InputDecoration(labelText: 'Ubicación / referencia *'),
+                validator: (v) => (v == null || v.trim().isEmpty) ? 'Obligatorio' : null,
+              ),
+              const SizedBox(height: 14),
+              TextFormField(
+                controller: _descCtrl,
+                maxLines: 2,
+                decoration: const InputDecoration(labelText: 'Descripción técnica'),
+              ),
+              const SizedBox(height: 14),
+              DropdownButtonFormField<String>(
+                value: _estado,
+                decoration: const InputDecoration(labelText: 'Estado inicial'),
+                items: ['Bueno', 'Regular', 'Malo']
+                    .map((e) => DropdownMenuItem(value: e, child: Text(e)))
+                    .toList(),
+                onChanged: (v) => setState(() => _estado = v!),
+              ),
+              const SizedBox(height: 24),
+              ElevatedButton(
+                onPressed: _isSaving ? null : _guardar,
+                child: _isSaving ? const CircularProgressIndicator() : const Text('GUARDAR SEÑALÉTICA'),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+}

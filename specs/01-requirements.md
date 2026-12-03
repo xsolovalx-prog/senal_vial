@@ -1,0 +1,25 @@
+# 01 - Requerimientos del Sistema: Señal Vial
+
+## 1. Requerimientos Funcionales (RF)
+
+| ID | Nombre | Prioridad | Descripción | Criterios de aceptación verificables |
+| :--- | :--- | :--- | :--- | :--- |
+| **RF-28** | Autenticar técnicos | Alta | Permitir inicio y cierre de sesión con correo y contraseña mediante Firebase Authentication y proteger pantallas privadas. | - Un usuario autenticado puede iniciar y cerrar sesión.<br>- Si no hay sesión activa, no se puede acceder a vistas protegidas y se redirige o bloquea el acceso.<br>- Credenciales inválidas muestran un mensaje comprensible sin iniciar sesión. |
+| **RF-29** | Consultar señaléticas | Alta | Listar señaléticas almacenadas en Cloud Firestore y abrir su ficha de detalle. | - Se muestra una lista con señaléticas reales desde Firestore.<br>- Incluye estado de carga, estado vacío si no hay registros y manejo de error si falla la lectura.<br>- Al seleccionar una señalética se abre su ficha de detalle. |
+| **RF-30** | Crear señalética desde terreno | Media/Alta | Crear una nueva señalética mediante formulario validado y guardarla en Cloud Firestore. | - Valida campos obligatorios e identificador único (ej. `SIG-0001`).<br>- El código QR asociado no contiene datos personales.<br>- Al guardar, persiste en Firestore y queda disponible para consulta y escaneo. |
+| **RF-31 / RF-32** | Capturar y asociar fotografías | Alta | Abrir la cámara real del dispositivo, capturar una fotografía, mostrar vista previa y asociarla a la inspección/señalética. | - Solicita/gestiona permiso de cámara y explica si es denegado sin bloquear la app.<br>- Captura imagen real y muestra vista previa antes/al confirmar.<br>- Sube la imagen a Firebase Storage y guarda su referencia/URL y metadatos. |
+| **RF-33 / RF-43** | Escanear QR | Alta | Usar la cámara real para leer un código QR y resolver el identificador de una señalética existente. | - Lee QR mediante cámara real.<br>- Evita lecturas repetidas accidentales del mismo código.<br>- Si el QR corresponde a una señalética existente, abre su ficha/flujo; si no existe o no está activo, informa claramente. |
+| **RF-34** | Registrar inspecciones | Alta | Guardar una inspección vinculada a una única señalética con fecha/hora, técnico y campos requeridos. | - Registra ID de inspección, ID de señalética, fecha/hora, UID o correo del técnico autenticado, estado de conservación y observación.<br>- Previene envíos incompletos o duplicados por pulsaciones repetidas. |
+| **RF-35** | Actualizar conservación | Alta | Seleccionar y guardar el estado de conservación de la señalética desde opciones controladas. | - Permite elegir entre *Bueno*, *Regular* o *Malo* (sin depender solo de texto libre).<br>- Actualiza el estado de la señalética y lo registra en la inspección. |
+| **RF-37** | Registrar observaciones | Alta | Guardar observaciones técnicas y recomendaciones asociadas a la inspección. | - Valida que la observación requerida esté presente.<br>- Guarda observación y recomendación (si aplica) vinculadas a la inspección. |
+| **RF-45** | Consultar historial | Alta | Mostrar las inspecciones anteriores de una señalética ordenadas de más reciente a más antigua. | - Lista las inspecciones asociadas únicamente a la señalética seleccionada.<br>- Orden descendente por fecha/hora (más reciente primero).<br>- Muestra estado vacío si aún no tiene inspecciones. |
+
+## 2. Requerimientos No Funcionales (RNF)
+
+| ID | Categoría | Requerimiento | Criterios de aceptación verificables |
+| :--- | :--- | :--- | :--- |
+| **RNF-01** | Manejo de errores y red | Informar errores comprensibles y evitar falsos éxitos ante fallos de red o carga. | - Ante pérdida de conexión o fallo de Firestore/Storage, muestra mensaje claro, permite reintentar y no reporta guardado exitoso si falló. |
+| **RNF-02** | Permisos y hardware | Gestionar permisos de cámara y usar cámara real para QR y fotografía. | - Funciona con cámara real en dispositivo o emulador habilitado; si se deniega el permiso, informa y permite recuperarse sin colgarse. |
+| **RNF-03** | Seguridad y privacidad | Proteger datos, reglas de Firebase y secretos del repositorio. | - Reglas de Firestore y Storage configuradas sin apertura pública irrestricta innecesaria.<br>- Sin datos personales en el QR ni contraseñas en Firestore.<br>- Sin keystores, secretos ni claves privadas en Git. |
+| **RNF-04** | Usabilidad y UI | Mantener identidad visual **Señal Vial**, diseño adaptable y controles accesibles. | - Estados de carga, vacío, error y éxito visibles.<br>- Sin desbordamientos en pantallas comunes y con áreas táctiles adecuadas (mínimo 48dp). |
+| **RNF-05** | Mantenibilidad y trazabilidad | Organizar el código en capas/features, mantener Git incremental y documentar con SDD. | - Estructura limpia, commits frecuentes y descriptivos, documentación `/specs` y `README.md` completos. |

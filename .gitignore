@@ -46,3 +46,11 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+android/key.properties
+*.jks
+*.keystoreandroid/app/google-services.json
+lib/firebase_options.dart
+
+**/android/key.properties
+**/android/app/*.jks

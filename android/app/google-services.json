@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "598560009058",
+    "project_id": "svial-c6609",
+    "storage_bucket": "svial-c6609.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:598560009058:android:0ba5d333ffe130b4bd1a3b",
+        "android_client_info": {
+          "package_name": "com.example.senal_vial"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDsGpgWDcMn8_dT2y0vLhmHcU1zLifgZdg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
