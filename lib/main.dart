@@ -4,7 +4,12 @@ import 'firebase_options.dart';
 import 'app/theme.dart';
 import 'app/auth_gate.dart';
 
+/// Punto de entrada de la aplicación móvil **Señal Vial**.
+///
+/// Inicializa los enlaces de Flutter y la instancia de Firebase antes de
+/// montar el árbol principal de widgets protegido por [AuthGate].
 void main() async {
+  // Asegura la inicialización del engine antes de llamadas asíncronas nativas.
   WidgetsFlutterBinding.ensureInitialized();
   await Firebase.initializeApp(
     options: DefaultFirebaseOptions.currentPlatform,
@@ -12,6 +17,7 @@ void main() async {
   runApp(const SenalVialApp());
 }
 
+/// Widget raíz que configura la identidad visual y la navegación inicial.
 class SenalVialApp extends StatelessWidget {
   const SenalVialApp({super.key});
 
@@ -21,6 +27,7 @@ class SenalVialApp extends StatelessWidget {
       title: 'Señal Vial',
       debugShowCheckedModeBanner: false,
       theme: SenalVialTheme.lightTheme,
+      // Protege las pantallas operativas verificando el estado de sesión (RF-28).
       home: const AuthGate(),
     );
   }

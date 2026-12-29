@@ -4,6 +4,10 @@ import '../qr_scanner/qr_scanner_screen.dart';
 import 'senaletica_list_screen.dart';
 import 'crear_senaletica_screen.dart';
 
+/// Menú principal operativo mostrado únicamente a técnicos autenticados (RF-28).
+///
+/// Centraliza el acceso al escáner QR, al listado de señaléticas, al alta de
+/// nuevos activos y al cierre de sesión seguro.
 class HomeMenuScreen extends StatelessWidget {
   const HomeMenuScreen({super.key});
 

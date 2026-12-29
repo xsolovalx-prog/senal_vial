@@ -1,0 +1,13 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    // Evidencia fotográfica restringida a técnicos autenticados.
+    // Valida tipo de archivo de imagen y tamaño máximo de 5 MB.
+    match /inspecciones/{senaleticaId}/{fileName} {
+      allow read: if request.auth != null;
+      allow write: if request.auth != null
+                   && request.resource.size < 5 * 1024 * 1024
+                   && request.resource.contentType.matches('image/.*');
+    }
+  }
+}

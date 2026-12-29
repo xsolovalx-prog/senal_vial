@@ -4,8 +4,17 @@ import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
 import '../../data/firebase_service.dart';
 
+/// Formulario de registro de inspección técnica con fotografía real
+/// (RF-31, RF-32, RF-34, RF-35 y RF-37).
+///
+/// Exige estado controlado (`Bueno`, `Regular` o `Malo`), observación técnica
+/// y fotografía capturada desde la cámara del dispositivo antes de subir la
+/// evidencia a Storage y registrar la inspección en Firestore.
 class InspeccionFormScreen extends StatefulWidget {
+  /// Identificador único de la señalética inspeccionada (ej. `SIG-0001`).
   final String senaleticaId;
+
+  /// Estado actual del activo usado como selección inicial del formulario.
   final String estadoActual;
 
   const InspeccionFormScreen({
@@ -37,6 +46,7 @@ class _InspeccionFormScreenState extends State<InspeccionFormScreen> {
         : 'Bueno';
   }
 
+  /// Abre la cámara real del dispositivo para capturar la foto de respaldo (TC-08).
   Future<void> _tomarFoto() async {
     try {
       final XFile? photo = await _picker.pickImage(
@@ -55,6 +65,7 @@ class _InspeccionFormScreenState extends State<InspeccionFormScreen> {
     }
   }
 
+  /// Valida campos y fotografía obligatoria, y guarda la inspección evitando doble envío.
   Future<void> _guardarInspeccion() async {
     if (!_formKey.currentState!.validate()) return;
     if (_fotoCapturada == null) {

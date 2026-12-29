@@ -4,9 +4,14 @@ import '../../data/firebase_service.dart';
 import 'senaletica_detail_screen.dart';
 import 'crear_senaletica_screen.dart';
 
+/// Listado en tiempo real de señaléticas activas desde Cloud Firestore (RF-29 / TC-04).
+///
+/// Gestiona estados de carga, error y colección vacía, y permite abrir la
+/// ficha de detalle de cada activo o registrar una nueva señalética.
 class SenaleticaListScreen extends StatelessWidget {
   const SenaleticaListScreen({super.key});
 
+  /// Asocia cada estado de conservación controlado a un color semántico.
   Color _colorEstado(String estado) {
     return switch (estado) {
       'Bueno' => Colors.green,

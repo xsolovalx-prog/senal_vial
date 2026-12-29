@@ -1,0 +1,20 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Solo técnicos autenticados pueden leer, crear y actualizar señaléticas.
+    // Se bloquea la eliminación para evitar borrado accidental en terreno.
+    match /senaleticas/{senaleticaId} {
+      allow read, create, update: if request.auth != null;
+      allow delete: if false;
+    }
+
+    // Las inspecciones son registros de auditoría inmutables: solo lectura y
+    // creación por el técnico autenticado cuyo UID coincida con el documento.
+    match /inspecciones/{inspeccionId} {
+      allow read: if request.auth != null;
+      allow create: if request.auth != null
+        && request.resource.data.tecnicoUid == request.auth.uid;
+      allow update, delete: if false;
+    }
+  }
+}

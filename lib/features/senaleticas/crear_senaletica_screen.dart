@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../data/firebase_service.dart';
 
+/// Formulario validado para registrar nuevas señaléticas desde terreno (RF-30).
+///
+/// Valida campos obligatorios, impide códigos QR duplicados y deshabilita el
+/// botón de guardado durante el envío para evitar registros repetidos.
 class CrearSenaleticaScreen extends StatefulWidget {
   const CrearSenaleticaScreen({super.key});
 
@@ -18,6 +22,7 @@ class _CrearSenaleticaScreenState extends State<CrearSenaleticaScreen> {
   String _estado = 'Bueno';
   bool _isSaving = false;
 
+  /// Valida el formulario y persiste la señalética en Cloud Firestore.
   Future<void> _guardar() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isSaving = true);

@@ -2,6 +2,11 @@
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
 
+/// Pantalla de inicio de sesión para técnicos autenticados (RF-28).
+///
+/// Valida formato básico de correo y contraseña, autentica contra Firebase
+/// Authentication y traduce errores frecuentes a mensajes comprensibles
+/// (TC-01 y TC-02).
 class LoginScreen extends StatefulWidget {
   const LoginScreen({super.key});
 
@@ -16,6 +21,7 @@ class _LoginScreenState extends State<LoginScreen> {
   bool _isLoading = false;
   String? _errorMessage;
 
+  /// Ejecuta la validación local y el inicio de sesión en Firebase Auth.
   Future<void> _login() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() {

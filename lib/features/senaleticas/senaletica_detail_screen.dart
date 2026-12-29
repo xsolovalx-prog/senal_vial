@@ -4,7 +4,13 @@ import 'package:intl/intl.dart';
 import '../../data/firebase_service.dart';
 import '../inspecciones/inspeccion_form_screen.dart';
 
+/// Ficha de detalle de una señalética con su historial de inspecciones (RF-29 / RF-45).
+///
+/// Escucha cambios en tiempo real del documento en Firestore para reflejar de
+/// inmediato el último `estadoActual` tras guardar una nueva inspección, y
+/// lista las inspecciones anteriores ordenadas de más reciente a más antigua.
 class SenaleticaDetailScreen extends StatelessWidget {
+  /// Documento inicial obtenido desde el listado o el escáner QR.
   final DocumentSnapshot senaleticaDoc;
 
   const SenaleticaDetailScreen({super.key, required this.senaleticaDoc});

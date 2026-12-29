@@ -1,0 +1,8 @@
+# Plantilla de ejemplo para la firma release de Android (SIN SECRETOS).
+# Copia este archivo como `android/key.properties` y reemplaza con tus datos reales.
+# NUNCA subas `android/key.properties` ni archivos `*.jks` / `*.keystore` a Git.
+
+storePassword=CAMBIAR_PASSWORD_KEYSTORE
+keyPassword=CAMBIAR_PASSWORD_LLAVE
+keyAlias=upload
+storeFile=upload-keystore.jks

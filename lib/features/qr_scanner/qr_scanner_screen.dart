@@ -1,9 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 import '../../data/firebase_service.dart';
-//import '../senaleticas/senaletica_detail_screen.dart';
 import '../senaleticas/senaletica_detail_screen.dart';
 
+/// Escáner de códigos QR mediante la cámara real del dispositivo (RF-33 / RF-43).
+///
+/// Implementa control antirebote (`_isProcessing`) para evitar lecturas
+/// duplicadas, informa códigos no registrados (TC-06) y ofrece recuperación
+/// amigable cuando el permiso de cámara es denegado (TC-07).
 class QrScannerScreen extends StatefulWidget {
   const QrScannerScreen({super.key});
 
@@ -16,6 +20,7 @@ class _QrScannerScreenState extends State<QrScannerScreen> {
   final FirebaseService _service = FirebaseService();
   bool _isProcessing = false; // Evita lecturas repetidas
 
+  /// Resuelve el primer código QR detectado contra la colección `senaleticas`.
   Future<void> _onDetect(BarcodeCapture capture) async {
     if (_isProcessing) return;
     final code = capture.barcodes.firstOrNull?.rawValue;
