@@ -44,7 +44,7 @@
 | **URL del repositorio y commit** | https://github.com/xsolovalx-prog/senal_vial — commit `a247b94` |
 | **Proyecto Firebase configurado (sí/no)** | Sí — proyecto `svial-c6609` (Authentication, Cloud Firestore y Firebase Storage integrados con FlutterFire). |
 | **Proveedor de autenticación utilizado** | Firebase Authentication — Correo electrónico y contraseña (`signInWithEmailAndPassword` / `signOut`). |
-| **Prueba de login exitoso (evidencia)** | Implementado en `lib/features/auth/login_screen.dart` y `lib/app/auth_gate.dart`. `[COMPLETAR: captura 01_login.png / 02_panel_tecnico.png + enlace video Drive]` |
+| **Prueba de login exitoso (evidencia)** | Implementado en `lib/features/auth/login_screen.dart` y `lib/app/auth_gate.dart`. Video/evidencias en Google Drive: https://drive.google.com/drive/folders/17zBPja3rqDq6byVU6q8mG5ws1HGfpxU_?usp=drive_link |
 | **Prueba de credenciales inválidas (resultado)** | `FirebaseAuthException` captura `user-not-found`, `wrong-password` e `invalid-credential` mostrando: *"Credenciales inválidas. Verifica tu correo y contraseña."* sin abrir sesión. `[COMPLETAR: captura de prueba TC-02]` |
 | **Prueba de acceso sin sesión (resultado)** | `AuthGate` escucha `FirebaseAuth.instance.authStateChanges()` y bloquea todas las pantallas privadas redirigiendo a `LoginScreen` cuando no existe sesión activa (TC-03). |
 | **Consulta de señaléticas desde Firestore (evidencia)** | `FirebaseService.getSenaleticasStream()` consulta `senaleticas` donde `activa == true` en tiempo real y renderiza estados de carga, vacío y error en `SenaleticaListScreen`. `[COMPLETAR: captura 03_listado_senaleticas.png + consola Firestore]` |
@@ -58,10 +58,10 @@
 | Campo | Registro |
 | :--- | :--- |
 | **URL del repositorio y commit** | https://github.com/xsolovalx-prog/senal_vial — commit `a247b94` |
-| **Dispositivo/emulador utilizado** | `[COMPLETAR: marca/modelo Android y versión de Android o emulador con cámara real]` |
+| **Dispositivo/emulador utilizado** | Xiaomi Redmi 15C (dispositivo físico Android con cámara real e internet) |
 | **QR válido probado y resultado** | `QrScannerScreen` (`mobile_scanner`) consulta `senaleticas` donde `codigoQR == code` y `activa == true`, detiene la cámara (`_isProcessing = true`) para evitar lecturas repetidas y navega a `SenaleticaDetailScreen`. `[COMPLETAR: código QR probado, ej. SIG-0001 + evidencia]` |
 | **QR inválido/no registrado probado y resultado** | Muestra `AlertDialog` *"QR no registrado"* indicando que el código no corresponde a una señalética activa y permite presionar *"Reintentar"* para reactivar la cámara (TC-06). `[COMPLETAR: captura]` |
-| **Captura con cámara real (evidencia)** | `InspeccionFormScreen` usa `ImagePicker().pickImage(source: ImageSource.camera, imageQuality: 75, maxWidth: 1280)` y despliega vista previa antes de guardar (TC-08). `[COMPLETAR: captura 06_formulario_inspeccion.png + video Drive]` |
+| **Captura con cámara real (evidencia)** | `InspeccionFormScreen` usa `ImagePicker().pickImage(source: ImageSource.camera, imageQuality: 75, maxWidth: 1280)` y despliega vista previa antes de guardar (TC-08). Video en Google Drive: https://drive.google.com/drive/folders/17zBPja3rqDq6byVU6q8mG5ws1HGfpxU_?usp=drive_link |
 | **Fotografía cargada a Firebase Storage (ruta/evidencia)** | Ruta: `inspecciones/{senaleticaId}/{inspeccionId}.jpg` con `contentType: 'image/jpeg'` y `customMetadata` (`senaleticaId`, `tecnicoUid`). `[COMPLETAR: captura de Firebase Storage Console]` |
 | **Inspección creada en Firestore (ID/evidencia)** | Colección `inspecciones` vía `WriteBatch` en `FirebaseService.registrarInspeccion()`. `[COMPLETAR: ID de documento de prueba + captura Firestore Console]` |
 | **Relación inspección-señalética-técnico verificada** | Cada inspección almacena `senaleticaId`, `tecnicoUid`, `tecnicoEmail`, `fechaHora` (`serverTimestamp()`), `fotoPath` y `fotoUrl`, y actualiza simultáneamente `estadoActual` en `senaleticas/{senaleticaId}`. |
@@ -74,7 +74,7 @@
 
 | Campo | Registro |
 | :--- | :--- |
-| **URL del repositorio y commit** | https://github.com/xsolovalx-prog/senal_vial — `[COMPLETAR: hash del último commit tras push]` |
+| **URL del repositorio y commit** | https://github.com/xsolovalx-prog/senal_vial — commit `c8dd287` (`tag: v1.0.0`) |
 | **Casos de prueba ejecutados / aprobados** | Matriz completa de 12 casos (`TC-01` a `TC-12`) documentada en `specs/06-test-plan.md`. `[COMPLETAR: ej. 12 / 12 ejecutados y aprobados tras probar en dispositivo]` |
 | **Pruebas de permisos, errores y conectividad** | Cubiertos `TC-02` (credenciales inválidas), `TC-06` (QR desconocido), `TC-07` (permiso cámara denegado con pantalla de recuperación en `QrScannerScreen`) y `TC-11` (fallo de red al guardar sin falso éxito). |
 | **Historial por señalética demostrado** | `SenaleticaDetailScreen` consume `getHistorialStream(senaleticaId)` ordenado por `fechaHora` descendente (`orderBy('fechaHora', descending: true)`), con visualización de fotografía asociada (`TC-10`). `[COMPLETAR: captura 05_ficha_historial.png]` |
@@ -99,7 +99,7 @@
 | **Comando de compilación AAB y resultado** | `flutter build appbundle --release` → Exitoso (`build/app/outputs/bundle/release/app-release.aab`, `61 MB`). |
 | **Verificación de firma (evidencia sin revelar secretos)** | `jarsigner -verify build/app/outputs/bundle/release/app-release.aab` → **`jar verified.`** · Certificado: `CN=Valeska Morales, L=Antofagasta, ST=Antofagasta`, RSA 2048 bits (`SHA384withRSA`), vigencia `2026-12-01` a `2054-04-18`, SHA-256 pública: `C8:65:A9:D3:58:AD:F5:FB:E7:F9:DE:6D:69:2F:22:EB:8A:1C:BB:2B:93:7F:AC:38:C3:1A:3F:E1:3C:86:88:17`. |
 | **README y guía de ejecución actualizados (sí/no)** | Sí (`README.md`, `CHANGELOG.md`, `specs/08-release.md`, `android/key.properties.example`). |
-| **Demostración funcional realizada (sí/no)** | `[COMPLETAR: Sí + enlace al video en Google Drive]` |
+| **Demostración funcional realizada (sí/no)** | Sí — Probada en Xiaomi Redmi 15C. Video/evidencias en Google Drive: https://drive.google.com/drive/folders/17zBPja3rqDq6byVU6q8mG5ws1HGfpxU_?usp=drive_link |
 | **Preguntas técnicas / observaciones de defensa** | `[COMPLETAR durante/después de la defensa]` |
 | **Autoevaluación del estudiante** | `[COMPLETAR: reflexión personal sobre aprendizajes, dificultades resueltas y mejoras futuras]` |
 

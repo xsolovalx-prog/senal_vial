@@ -146,7 +146,7 @@ senal_vial/
 - **Feature Graphic (1024 × 500 px, PNG 24 bits sin transparencia):** [`assets/store_listing/feature_graphic_1024x500.png`](assets/store_listing/feature_graphic_1024x500.png)
 - **Textos comerciales y privacidad:** [`assets/store_listing/store_listing_copy.md`](assets/store_listing/store_listing_copy.md)
 - **Capturas reales del dispositivo:** [`assets/store_listing/screenshots/`](assets/store_listing/screenshots/README.md) *(agregar mínimo 4–6 capturas reales)*
-- **Video demostración (Google Drive):** *[Agregar enlace al video de Drive aquí]*
+- **Video demostración (Google Drive):** https://drive.google.com/drive/folders/17zBPja3rqDq6byVU6q8mG5ws1HGfpxU_?usp=drive_link
 
 ---
 
