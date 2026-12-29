@@ -1,15 +1,19 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 import '../../data/firebase_service.dart';
+import '../qr_generator/qr_generator_screen.dart';
 import 'senaletica_detail_screen.dart';
 import 'crear_senaletica_screen.dart';
 
 /// Listado en tiempo real de señaléticas activas desde Cloud Firestore (RF-29 / TC-04).
 ///
 /// Gestiona estados de carga, error y colección vacía, y permite abrir la
-/// ficha de detalle de cada activo o registrar una nueva señalética.
+/// ficha de detalle de cada activo, generar su QR (RF-41) o registrar una nueva señalética.
 class SenaleticaListScreen extends StatelessWidget {
-  const SenaleticaListScreen({super.key});
+  /// Si es `true`, al seleccionar una señalética se abre directamente su QR imprimible.
+  final bool modoQr;
+
+  const SenaleticaListScreen({super.key, this.modoQr = false});
 
   /// Asocia cada estado de conservación controlado a un color semántico.
   Color _colorEstado(String estado) {
@@ -26,7 +30,9 @@ class SenaleticaListScreen extends StatelessWidget {
     final service = FirebaseService();
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Señaléticas Activas')),
+      appBar: AppBar(
+        title: Text(modoQr ? 'Generar QR de Señalética' : 'Señaléticas Activas'),
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => Navigator.push(
           context,
@@ -73,7 +79,16 @@ class SenaleticaListScreen extends StatelessWidget {
                   ),
                   onTap: () => Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (_) => SenaleticaDetailScreen(senaleticaDoc: doc)),
+                    MaterialPageRoute(
+                      builder: (_) => modoQr
+                          ? QrGeneratorScreen(
+                              codigoQR: (data['codigoQR'] ?? doc.id).toString(),
+                              nombre: (data['nombre'] ?? '').toString(),
+                              ubicacionTexto: (data['ubicacionTexto'] ?? '').toString(),
+                              estadoActual: estado.toString(),
+                            )
+                          : SenaleticaDetailScreen(senaleticaDoc: doc),
+                    ),
                   ),
                 ),
               );

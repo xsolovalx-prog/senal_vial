@@ -24,13 +24,15 @@ Aplicación móvil Android desarrollada en **Flutter / Dart** con persistencia e
 | **RF-34** | Registro atómico (`WriteBatch`) de inspección vinculada a señalética, fecha/hora del servidor y técnico | Implementado |
 | **RF-35** | Actualización controlada del estado de conservación (`Bueno`, `Regular` o `Malo`) | Implementado |
 | **RF-37** | Registro de observaciones técnicas obligatorias y recomendaciones opcionales | Implementado |
+| **RF-41** | Generación de código QR único desde la app (`qr_flutter`) sin datos personales | Implementado |
+| **RF-42** | Descarga en PNG (`MediaStore`), impresión (`PrintManager`) y compartir (`FileProvider`) del QR | Implementado |
+| **RF-44** | Visualización de la ficha de señalética identificada mediante escaneo QR | Implementado |
 | **RF-45** | Historial de inspecciones por señalética ordenado de más reciente a más antigua | Implementado |
 
 ### Requerimientos excluidos (fuera del MVP)
 - **RF-38 (Operación sin conexión):** excluido; requiere persistencia offline, cola de pendientes y resolución de conflictos.
 - **RF-39 (Sincronización):** excluido; depende de una estrategia offline-first.
 - **RF-40 (Estado de sincronización):** excluido; no aplica sin sincronización propia.
-- **RF-41 y RF-42 (Generar/descargar QR):** excluidos del móvil; los QR se generan externamente y la app solo los lee.
 - **RF-46 (Reemplazo/desactivación QR):** excluido; implica gestión de ciclo de vida y auditoría administrativa.
 
 ---

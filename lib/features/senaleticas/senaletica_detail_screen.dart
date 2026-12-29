@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import '../../data/firebase_service.dart';
 import '../inspecciones/inspeccion_form_screen.dart';
+import '../qr_generator/qr_generator_screen.dart';
 
 /// Ficha de detalle de una señalética con su historial de inspecciones (RF-29 / RF-45).
 ///
@@ -15,13 +16,42 @@ class SenaleticaDetailScreen extends StatelessWidget {
 
   const SenaleticaDetailScreen({super.key, required this.senaleticaDoc});
 
+  void _abrirQr(BuildContext context, Map<String, dynamic> data, String senaleticaId, String estadoActual) {
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => QrGeneratorScreen(
+          codigoQR: (data['codigoQR'] ?? senaleticaId).toString(),
+          nombre: (data['nombre'] ?? '').toString(),
+          ubicacionTexto: (data['ubicacionTexto'] ?? '').toString(),
+          estadoActual: estadoActual,
+        ),
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final service = FirebaseService();
     final senaleticaId = senaleticaDoc.id;
+    final initialData = (senaleticaDoc.data() as Map<String, dynamic>?) ?? {};
 
     return Scaffold(
-      appBar: AppBar(title: Text('Ficha: $senaleticaId')),
+      appBar: AppBar(
+        title: Text('Ficha: $senaleticaId'),
+        actions: [
+          IconButton(
+            tooltip: 'Ver / descargar QR',
+            icon: const Icon(Icons.qr_code_2),
+            onPressed: () => _abrirQr(
+              context,
+              initialData,
+              senaleticaId,
+              (initialData['estadoActual'] ?? 'Bueno').toString(),
+            ),
+          ),
+        ],
+      ),
       body: StreamBuilder<DocumentSnapshot>(
         // Escucha cambios en tiempo real cuando se actualiza el estado tras una inspección
         stream: FirebaseFirestore.instance.collection('senaleticas').doc(senaleticaId).snapshots(),
@@ -42,8 +72,11 @@ class SenaleticaDetailScreen extends StatelessWidget {
                     Row(
                       mainAxisAlignment: MainAxisAlignment.spaceBetween,
                       children: [
-                        Text(data['nombre'] ?? '',
-                            style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                        Expanded(
+                          child: Text(data['nombre'] ?? '',
+                              style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold)),
+                        ),
+                        const SizedBox(width: 8),
                         Chip(label: Text('Estado: $estadoActual')),
                       ],
                     ),
@@ -66,6 +99,18 @@ class SenaleticaDetailScreen extends StatelessWidget {
                             ),
                           ),
                         ),
+                      ),
+                    ),
+                    const SizedBox(height: 10),
+                    SizedBox(
+                      width: double.infinity,
+                      child: OutlinedButton.icon(
+                        icon: const Icon(Icons.qr_code_2),
+                        label: const Text('VER / DESCARGAR / IMPRIMIR QR'),
+                        style: OutlinedButton.styleFrom(
+                          minimumSize: const Size.fromHeight(48),
+                        ),
+                        onPressed: () => _abrirQr(context, data, senaleticaId, estadoActual.toString()),
                       ),
                     ),
                   ],

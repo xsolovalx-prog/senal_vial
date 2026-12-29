@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../data/firebase_service.dart';
+import '../qr_generator/qr_generator_screen.dart';
 
 /// Formulario validado para registrar nuevas señaléticas desde terreno (RF-30).
 ///
@@ -22,23 +23,44 @@ class _CrearSenaleticaScreenState extends State<CrearSenaleticaScreen> {
   String _estado = 'Bueno';
   bool _isSaving = false;
 
-  /// Valida el formulario y persiste la señalética en Cloud Firestore.
+  @override
+  void dispose() {
+    _qrCtrl.dispose();
+    _nombreCtrl.dispose();
+    _descCtrl.dispose();
+    _ubicCtrl.dispose();
+    super.dispose();
+  }
+
+  /// Valida el formulario, persiste la señalética y muestra su QR generado (RF-30 / RF-41).
   Future<void> _guardar() async {
     if (!_formKey.currentState!.validate()) return;
     setState(() => _isSaving = true);
     try {
+      final codigo = _qrCtrl.text.trim();
+      final nombre = _nombreCtrl.text.trim();
+      final ubicacion = _ubicCtrl.text.trim();
+
       await _service.crearSenaletica(
-        codigoQR: _qrCtrl.text,
-        nombre: _nombreCtrl.text,
+        codigoQR: codigo,
+        nombre: nombre,
         descripcion: _descCtrl.text,
-        ubicacionTexto: _ubicCtrl.text,
+        ubicacionTexto: ubicacion,
         estadoInicial: _estado,
       );
       if (!mounted) return;
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(content: Text('Señalética registrada.'), backgroundColor: Colors.green),
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(
+          builder: (_) => QrGeneratorScreen(
+            codigoQR: codigo,
+            nombre: nombre,
+            ubicacionTexto: ubicacion,
+            estadoActual: _estado,
+            mostrarBannerCreada: true,
+          ),
+        ),
       );
-      Navigator.pop(context);
     } catch (e) {
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(

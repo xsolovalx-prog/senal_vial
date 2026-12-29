@@ -26,7 +26,7 @@ class HomeMenuScreen extends StatelessWidget {
           ),
         ],
       ),
-      body: Padding(
+      body: SingleChildScrollView(
         padding: const EdgeInsets.all(20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -55,6 +55,16 @@ class HomeMenuScreen extends StatelessWidget {
               onPressed: () => Navigator.push(
                 context,
                 MaterialPageRoute(builder: (_) => const SenaleticaListScreen()),
+              ),
+            ),
+            const SizedBox(height: 16),
+            OutlinedButton.icon(
+              style: OutlinedButton.styleFrom(padding: const EdgeInsets.symmetric(vertical: 16)),
+              icon: const Icon(Icons.qr_code_2),
+              label: const Text('GENERAR / DESCARGAR QR'),
+              onPressed: () => Navigator.push(
+                context,
+                MaterialPageRoute(builder: (_) => const SenaleticaListScreen(modoQr: true)),
               ),
             ),
             const SizedBox(height: 16),

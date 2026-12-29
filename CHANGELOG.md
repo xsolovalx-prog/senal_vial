@@ -16,6 +16,11 @@ Todos los cambios relevantes de este proyecto se documentan en este archivo sigu
 - **Material comercial Google Play (`assets/store_listing/`):** ícono `512 × 512 px` PNG 32 bits full-bleed, *feature graphic* `1024 × 500 px` PNG 24 bits sin transparencia, ficha comercial completa y guía de capturas reales.
 - **Documentación de cierre (`docs/`):** reglas Firebase (`firestore.rules`, `storage.rules`), plantilla `android/key.properties.example`, fichas de evidencias Hitos 1–5, notas de release y guía de defensa individual.
 
+### Actualizado (2026-12-29)
+- **Generación y exportación de QR (`RF-41`, `RF-42`):** agregado `qr_flutter: ^4.1.0`, pantalla `QrGeneratorScreen`, servicio `QrActionsService` y canal nativo Android en `MainActivity.kt` (`MediaStore`, `PrintManager`, `FileProvider`) con `qr_file_paths.xml`.
+- **Navegación y pruebas:** integrado el acceso al QR tras crear señalética, en la ficha de detalle, en el listado (`modoQr`) y en el menú técnico; agregadas pruebas de humo en `test/widget_test.dart` (3/3 aprobadas).
+- **Documentación:** actualizadas especificaciones SDD (`01`, `03`, `06`, `07`), `README.md`, `docs/fichas-hitos-evidencias.md` (declaración de autoría, Hitos 1–5 y matriz de pruebas mínima), `docs/release-notes-v1.0.0.md` y creada `docs/guia-git-github.md`.
+
 ### Corregido
 - **`.gitignore`:** separada la regla `android/app/google-services.json` que se encontraba concatenada a `*.keystore` y agregada `**/android/app/*.keystore`.
 - **Limpieza de código:** eliminados imports comentados duplicados y agregada documentación Dartdoc (`///`) en `lib/` y `test/`.

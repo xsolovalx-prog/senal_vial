@@ -28,5 +28,6 @@ La aplicación **Señal Vial** se desarrolla en **Flutter / Dart** siguiendo una
 
 ## 5. Decisiones técnicas, dependencias y uso de IA
 - Las dependencias elegidas para Firebase, cámara, lectura QR, permisos y selección de archivos deben declararse y justificarse en el `README.md`, verificando compatibilidad con las versiones de Flutter y Android utilizadas.
-- No se implementan modo offline, colas de sincronización, generación de QR desde la app ni desactivación de QR (`RF-38` a `RF-42`, `RF-46` excluidos).
+- **Generación y exportación de QR (`RF-41 / RF-42`):** renderizado en la app con `qr_flutter` (`QrGeneratorScreen`) y canal nativo Android `com.example.senal_vial/qr_actions` (`MainActivity.kt`) para guardar PNG en `Pictures/SenalVial` (`MediaStore`), imprimir con `PrintManager` y compartir con `FileProvider`.
+- No se implementan modo offline, colas de sincronización ni desactivación de QR (`RF-38` a `RF-40`, `RF-46` excluidos).
 - El uso de herramientas de IA durante el desarrollo se registra y declara formalmente; todo código o especificación incluida es revisado, comprendido y defendible individualmente.

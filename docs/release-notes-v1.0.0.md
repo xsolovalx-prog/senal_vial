@@ -5,14 +5,15 @@ Primera versión estable (**MVP**) de **Señal Vial**, aplicación móvil Androi
 ## Funcionalidades incluidas
 - **Autenticación segura (`RF-28`):** inicio y cierre de sesión con Firebase Authentication (`correo/contraseña`) y protección reactiva de vistas privadas (`AuthGate`).
 - **Gestión de señaléticas (`RF-29`, `RF-30`):** menú técnico, listado en tiempo real desde Cloud Firestore, ficha de detalle y creación de nuevas señaléticas con código QR único (sin datos personales).
-- **Escáner QR real (`RF-33`, `RF-43`):** lectura mediante cámara (`mobile_scanner`) con control antirebote, mensaje claro ante QR no registrado y recuperación si se deniega el permiso de cámara.
+- **Escáner y ficha QR (`RF-33`, `RF-43`, `RF-44`):** lectura mediante cámara (`mobile_scanner`) con control antirebote, mensaje claro ante QR no registrado, recuperación ante permiso de cámara denegado y apertura de la ficha del activo.
+- **Generación y exportación de QR (`RF-41`, `RF-42`):** etiqueta QR imprimible con `qr_flutter` (solo `codigoQR`, sin datos personales), descarga en PNG (`Pictures/SenalVial` vía `MediaStore`), impresión nativa (`PrintManager`) y compartir (`FileProvider`).
 - **Inspecciones y fotografía real (`RF-31`, `RF-32`, `RF-34`, `RF-35`, `RF-37`):** captura con cámara real (`image_picker`), vista previa, selección controlada del estado (`Bueno`, `Regular`, `Malo`), observación técnica obligatoria, recomendación opcional, carga a Firebase Storage y guardado atómico (`WriteBatch`) en Firestore.
 - **Historial por activo (`RF-45`):** listado de inspecciones ordenado de más reciente a más antigua con vista de fotografía asociada.
 - **Identidad visual y kit Google Play:** tema Material 3 (`SenalVialTheme`), ícono `512 × 512 px`, *feature graphic* `1024 × 500 px` y ficha comercial en `assets/store_listing/`.
 
 ## Fuera de alcance en esta versión
 - Operación sin conexión / offline-first y sincronización diferida (`RF-38`, `RF-39`, `RF-40`).
-- Generación/descarga o reemplazo/desactivación de códigos QR dentro de la app (`RF-41`, `RF-42`, `RF-46`).
+- Reemplazo/desactivación de códigos QR dentro de la app (`RF-46`).
 
 ## Instrucciones de instalación del APK
 1. Descarga **`app-release.apk`** desde los *Assets* de este release.
